@@ -21,7 +21,7 @@ if [[ -n ${WAYLAND_DISPLAY:-} ]]; then
     # instead, copied below - so $out existing means Escape, and copying the
     # grab when it does not would replace what Ctrl+C put on the clipboard.
     satty --actions-on-escape=save-to-file,exit --copy-command wl-copy --early-exit copy \
-        -f "$tmp" -o "$out" || exit 1
+        --initial-tool arrow -f "$tmp" -o "$out" || exit 1
     if [[ -s $out ]]; then
         wl-copy <"$out"
     fi
