@@ -26,8 +26,8 @@ if [[ -n ${WAYLAND_DISPLAY:-} ]]; then
         wl-copy <"$out"
     fi
 else
-    focused_win=$(xdotool getwindowfocus)
     tmp=$(mktemp --suffix=.png)
+    focused_win=$(xdotool getwindowfocus)
 
     cleanup() {
         rm -f "$tmp"
