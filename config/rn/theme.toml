@@ -1,0 +1,23 @@
+# The rn launcher's theme. Everything between the markers is written by
+# scripts/theme.sh from the theme in themes/; scripts/install.sh copies this
+# file to ~/.config/rn/theme.toml and runs `rn reload`.
+
+# theme:begin rn
+[colors]
+background = "#2e3440"
+foreground = "#eceff4"
+border = "#88c0d0"
+accent = "#8fbcbb"
+accent_foreground = "#2e3440"
+
+[font]
+family = "JetBrainsMonoNL NF"
+size = 12
+
+[window]
+opacity = 1.0
+border_width = 4
+radius = 16
+radius_item = 12
+icon_theme = "Papirus-Dark"
+# theme:end

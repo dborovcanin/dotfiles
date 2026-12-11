@@ -201,6 +201,7 @@ config/xdg-desktop-portal/hyprland-portals.conf|$HOME/.config/xdg-desktop-portal
 config/xdg-desktop-portal-wlr/config|$HOME/.config/xdg-desktop-portal-wlr/config
 config/systemd/user/trash-empty.service|$HOME/.config/systemd/user/trash-empty.service
 config/systemd/user/trash-empty.timer|$HOME/.config/systemd/user/trash-empty.timer
+config/rn/theme.toml|$HOME/.config/rn/theme.toml
 config/vicinae/dotfiles.jsonc|$HOME/.config/vicinae/dotfiles.jsonc
 config/vicinae/dotfiles.toml|$HOME/.local/share/vicinae/themes/dotfiles.toml
 config/vicinae/vicinae.desktop|$HOME/.local/share/applications/vicinae.desktop
@@ -614,6 +615,14 @@ restart_dbar() {
 # it is restarted only when one of its files changed: a restart drops any screen
 # share in progress. Apps that already asked it for the colour scheme, Brave and
 # the other Chromiums included, want restarting too.
+# The rn launcher re-reads its theme when asked; the daemon is what draws it.
+reload_rn() {
+    command -v rn >/dev/null || return 0
+    running rn-daemon || return 0
+    say "reload" "rn"
+    ((dry_run)) || rn reload >/dev/null 2>&1 || true
+}
+
 reload_portal() {
     ((portal_changed)) || return 0
     systemctl --user -q is-active xdg-desktop-portal.service 2>/dev/null || return 0
@@ -639,6 +648,7 @@ reload_running() {
     reload_foot
     reload_ghostty
     reload_dbar
+    reload_rn
     reload_portal
 }
 

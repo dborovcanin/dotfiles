@@ -21,6 +21,11 @@
 THEME_FONT="JetBrainsMonoNL NF"
 THEME_FONT_SIZE=14
 
+# The rn launcher's row titles, in points; the rest of its text is sized from
+# this. Smaller than the menu font: rn's window has a fixed size, and at 14
+# points it shows two rows fewer.
+THEME_FONT_LAUNCHER_SIZE=12
+
 # The window title bars alone: a sway or i3 tab is as tall as this font plus
 # the padding below it, and a tab is glanced at rather than read, so it is set
 # smaller than the menu font rather than sharing it.

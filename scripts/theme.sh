@@ -708,6 +708,33 @@ render_vicinae_style() {
 EOF
 }
 
+# The rn launcher: config/rn/theme.toml. Framed like a rofi menu - the border
+# colour, width and corners, its opacity - with the row under the cursor tinted
+# by the accent, and an icon set that matches the scheme.
+render_rn() {
+  local icons=Papirus-Dark
+  [[ $THEME_SCHEME == light ]] && icons=Papirus-Light
+  cat <<EOF
+[colors]
+background = "$THEME_BG"
+foreground = "$THEME_FG"
+border = "$THEME_BORDER"
+accent = "$THEME_ACCENT"
+accent_foreground = "$THEME_ON_COLOR"
+
+[font]
+family = "$THEME_FONT"
+size = $THEME_FONT_LAUNCHER_SIZE
+
+[window]
+opacity = $THEME_ALPHA_MENU
+border_width = $THEME_BORDER_WIDTH
+radius = $THEME_RADIUS_MENU
+radius_item = $THEME_RADIUS_ITEM
+icon_theme = "$icons"
+EOF
+}
+
 render_i3status() {
   cat <<EOF
 separator_fg = "$THEME_FG"
