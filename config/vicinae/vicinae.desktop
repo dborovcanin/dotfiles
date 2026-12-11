@@ -1,0 +1,12 @@
+# Shadows the packaged /usr/share/applications/vicinae.desktop, whose Exec is
+# `vicinae server --replace`: picked from a launcher, that kills the running
+# server and starts a default one, with the node runtime and GPU drawing that
+# scripts/vicinae.sh starts it without. Hidden here, and harmless if run.
+[Desktop Entry]
+Type=Application
+Name=Vicinae
+Comment=A focused launcher for your desktop
+Exec=vicinae toggle
+Icon=vicinae
+NoDisplay=true
+StartupNotify=false

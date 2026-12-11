@@ -3,6 +3,8 @@ set -euo pipefail
 
 # Opens what is picked through whichever window manager is running.
 source "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/lib/wm.sh"
+# open_file: the picked match, in an editor at its line.
+source "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/lib/open.sh"
 
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/content_search"
 HISTORY_FILE="$STATE_DIR/history"
@@ -190,39 +192,5 @@ if command -v realpath >/dev/null 2>&1; then
 else
   file="$search_dir/$file"
 fi
-
-open_file() {
-  local file="$1"
-  local line="$2"
-  local cmd inner
-
-  if command -v codium >/dev/null 2>&1; then
-    printf -v cmd 'codium --goto %q' "$file:$line"
-    wm_exec "$cmd"
-  elif command -v code >/dev/null 2>&1; then
-    printf -v cmd 'code --goto %q' "$file:$line"
-    wm_exec "$cmd"
-  elif [ -n "${EDITOR:-}" ]; then
-    case "$EDITOR" in
-      *nvim*|*vim*)
-        printf -v inner '%s +%s %q' "$EDITOR" "$line" "$file"
-        printf -v cmd 'foot sh -lc %q' "$inner"
-        wm_exec "$cmd"
-        ;;
-      *code*|*codium*)
-        printf -v cmd '%s --goto %q' "$EDITOR" "$file:$line"
-        wm_exec "$cmd"
-        ;;
-      *)
-        printf -v inner '%s %q' "$EDITOR" "$file"
-        printf -v cmd 'foot sh -lc %q' "$inner"
-        wm_exec "$cmd"
-        ;;
-    esac
-  else
-    printf -v cmd 'xdg-open %q' "$file"
-    wm_exec "$cmd"
-  fi
-}
 
 open_file "$file" "$line"

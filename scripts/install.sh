@@ -38,6 +38,10 @@ set -euo pipefail
 # ~/.config, where it would go stale. hyprland.lua itself is copied, because
 # that is the one path hyprland reads without being told.
 #
+# vicinae's settings.json is the other file not copied: vicinae rewrites it
+# from its settings window, so it is only made to import dotfiles.jsonc, which
+# is copied beside it. What is changed in that window wins over the repo.
+#
 # Anything already identical is left alone, so a second run reports nothing.
 #
 # This copies one way, repo to home, and overwrites whatever is there. When a
@@ -122,6 +126,7 @@ repo_packages=(
     libpulse kdeconnect glib2 gsettings-desktop-schemas
     # the fonts and icons themes/style.sh names
     ttf-jetbrains-mono-nerd adwaita-fonts adwaita-icon-theme noto-fonts-emoji
+    papirus-icon-theme
     # to build tools/
     go rust
 )
@@ -135,6 +140,7 @@ aur_packages=(
     "zsh-theme-powerlevel10k|"
     "brave-bin|brave"
     "vscodium-bin|codium"
+    "vicinae-bin|vicinae"
 )
 
 # Adds what window manager $1 runs on top of the above: the compositor, its bar,
@@ -195,6 +201,9 @@ config/xdg-desktop-portal/hyprland-portals.conf|$HOME/.config/xdg-desktop-portal
 config/xdg-desktop-portal-wlr/config|$HOME/.config/xdg-desktop-portal-wlr/config
 config/systemd/user/trash-empty.service|$HOME/.config/systemd/user/trash-empty.service
 config/systemd/user/trash-empty.timer|$HOME/.config/systemd/user/trash-empty.timer
+config/vicinae/dotfiles.jsonc|$HOME/.config/vicinae/dotfiles.jsonc
+config/vicinae/dotfiles.toml|$HOME/.local/share/vicinae/themes/dotfiles.toml
+config/vicinae/vicinae.desktop|$HOME/.local/share/applications/vicinae.desktop
 tmux/.tmux.conf|$HOME/.tmux.conf
 zsh/.zshrc|$HOME/.zshrc
 .Xresources|$HOME/.Xresources
@@ -281,6 +290,39 @@ put_fish() {
     printf '%s\n' "$fish_line" >"$dst"
 }
 
+# vicinae: settings.json is vicinae's own, rewritten from its settings window,
+# so it is not copied over. It only has to import dotfiles.jsonc, which is
+# copied beside it; the import is added to whatever is there, and nothing else
+# in the file is touched.
+vicinae_import=dotfiles.jsonc
+
+put_vicinae_import() {
+    local dst=$HOME/.config/vicinae/settings.json
+    if [[ -f $dst ]] && grep -qF "\"$vicinae_import\"" "$dst"; then
+        ((++skipped))
+        return 0
+    fi
+    if [[ -s $dst ]]; then
+        save "$dst"
+        say "update" "${dst/#"$HOME"/\~} (imports $vicinae_import)"
+    else
+        say "create" "${dst/#"$HOME"/\~} (imports $vicinae_import)"
+    fi
+    ((++installed))
+    ((dry_run)) && return 0
+    mkdir -p "$(dirname "$dst")"
+    if [[ ! -s $dst ]]; then
+        printf '{\n   "imports": ["%s"]\n}\n' "$vicinae_import" >"$dst"
+    elif grep -q '"imports": *\[ *\]' "$dst"; then
+        sed -i "s|\"imports\": *\[ *\]|\"imports\": [\"$vicinae_import\"]|" "$dst"
+    elif grep -q '"imports"' "$dst"; then
+        sed -i "s|\"imports\": *\[|&\"$vicinae_import\", |" "$dst"
+    else
+        # vicinae writes the braces of the object on lines of their own, or {}.
+        sed -i "0,/^{\$/s||{\n   \"imports\": [\"$vicinae_import\"],|; s|^{}\$|{ \"imports\": [\"$vicinae_import\"] }|" "$dst"
+    fi
+}
+
 # The names in $@ that nothing installed provides. pacman -T prints exactly
 # those, and exits non-zero when there are any.
 unsatisfied() {
@@ -364,6 +406,7 @@ while IFS='|' read -r src dst; do
     put "$src" "$dst"
 done < <(targets)
 put_fish
+put_vicinae_import
 
 # light or dark, as the theme applied last asked for; empty when there is no
 # readable theme to ask. Both the desktop setting and foot's colours want this.
@@ -644,8 +687,8 @@ Not copied, on purpose:
 Reloaded above, where the program was running: sway, i3, hyprland, dunst, picom,
 polybar, tmux, foot's colour block, ghostty, dbar on its reload signal, or by
 restarting it when the running bar predates the signal, and xdg-desktop-portal
-when its config changed. niri, alacritty and kitty watch their own config
-files. Left by hand: a running helix wants `:config-reload` typed into it,
+when its config changed. niri, alacritty, kitty and vicinae watch their own
+config files. Left by hand: a running helix wants `:config-reload` typed into it,
 since an editor that does not handle the signal dies of it, and GTK and Qt
 apps, and browsers, pick up colours when they next start. The
 desktop colour scheme and the X resource database were handled above.
