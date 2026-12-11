@@ -64,17 +64,13 @@
 	"fallbacks": [],
 
 	"providers": {
-		// Out of the root search: the views scripts/vicinae.sh opens from a key.
-		// Root search ranks by use alone, so the commands those keys launch
-		// climbed above every app; a deeplink still opens them disabled.
+		// Out of the root search: the clipboard history, which Mod+C opens.
+		// Root search ranks by use alone, so a command its key launches climbs
+		// above every app; a deeplink still opens it disabled. The file search
+		// stays listed, so it can be reached from Mod+D as well.
 		"clipboard": {
 			"entrypoints": {
 				"history": { "enabled": false }
-			}
-		},
-		"files": {
-			"entrypoints": {
-				"search": { "enabled": false }
 			}
 		},
 

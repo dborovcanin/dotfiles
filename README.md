@@ -100,9 +100,10 @@ commented out above the new bindings:
 | `Mod+Ctrl+F`  | files                             |
 | `Mod+Shift+F` | text inside files, with `rg`      |
 
-The clipboard and file search commands are kept out of `Mod+D`'s list: it
-ranks by use alone, and the uses their own keys add up would put them above
-every app. The server is started drawing through Vulkan and without the node
+The clipboard command is kept out of `Mod+D`'s list: it ranks by use alone,
+and the uses `Mod+C` adds up would put it above every app. The file search
+command stays in the list, though `Mod+Ctrl+F` may lift it the same way. The
+server is started drawing through Vulkan and without the node
 process for TypeScript extensions, about 200 MB instead of 300;
 `scripts/vicinae.sh` says how to turn either back.
 
