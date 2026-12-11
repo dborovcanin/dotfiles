@@ -615,6 +615,96 @@ render_rofi_metrics() {
 EOF
 }
 
+# The vicinae launcher's colours: config/vicinae/dotfiles.toml, a theme of its
+# own that scripts/install.sh copies into vicinae's themes directory. What is
+# not named here vicinae derives from the core colours. The frame is the border
+# colour, as on the rofi menus; vicinae cannot frame a list row the way rofi
+# does, so the row under the cursor is filled with the accent instead.
+render_vicinae() {
+  cat <<EOF
+[meta]
+version = 1
+name = "Dotfiles"
+description = "The dotfiles theme, written by scripts/theme.sh"
+variant = "$THEME_SCHEME"
+
+[colors.core]
+background = "$THEME_BG"
+foreground = "$THEME_FG"
+secondary_background = "$THEME_BG_ALT"
+border = "$THEME_BG_RAISED"
+accent = "$THEME_ACCENT"
+accent_foreground = "$THEME_ON_COLOR"
+
+[colors.main_window]
+border = "$THEME_BORDER"
+
+[colors.accents]
+blue = "$THEME_BLUE"
+green = "$THEME_GREEN"
+magenta = "$THEME_MAGENTA"
+orange = "$THEME_ORANGE"
+purple = "$THEME_MAGENTA"
+red = "$THEME_RED"
+yellow = "$THEME_YELLOW"
+cyan = "$THEME_CYAN"
+
+[colors.text]
+muted = "$THEME_DIM"
+placeholder = "$THEME_DIM"
+danger = "$THEME_RED"
+success = "$THEME_GREEN"
+selection = { background = "$THEME_ACCENT", foreground = "$THEME_ON_COLOR" }
+
+[colors.input]
+border = "$THEME_BG_RAISED"
+border_focus = "$THEME_ACCENT"
+border_error = "$THEME_RED"
+
+[colors.list.item.selection]
+background = "$THEME_ACCENT"
+foreground = "$THEME_ON_COLOR"
+secondary_background = "$THEME_BG_RAISED"
+secondary_foreground = "$THEME_ON_COLOR"
+
+[colors.list.item.hover]
+background = "$THEME_BG_ALT"
+
+[colors.grid.item]
+background = "$THEME_BG_ALT"
+selection = { outline = "$THEME_ACCENT" }
+
+[colors.loading]
+bar = "$THEME_ACCENT"
+spinner = "$THEME_FG"
+EOF
+}
+
+# What vicinae takes from the style rather than the palette, in
+# config/vicinae/dotfiles.jsonc: the menu font, the frame, corners and opacity
+# of a rofi menu, and an icon set that matches the scheme. Both theme slots name
+# the dotfiles theme, because vicinae picks one by the desktop's colour scheme.
+# An opaque menu asks for no material: vicinae otherwise turns translucent
+# wherever the compositor can blur, fading the selected row with it.
+render_vicinae_style() {
+  local icons=Papirus-Dark material=none
+  [[ $THEME_SCHEME == light ]] && icons=Papirus-Light
+  awk -v a="$THEME_ALPHA_MENU" 'BEGIN { exit !(a < 1) }' && material=blur
+  cat <<EOF
+	"font": { "normal": { "family": "$THEME_FONT" } },
+	"theme": {
+		"light": { "name": "dotfiles", "icon_theme": "$icons" },
+		"dark": { "name": "dotfiles", "icon_theme": "$icons" }
+	},
+	"launcher_window": {
+		"opacity": $THEME_ALPHA_MENU,
+		"material": "$material",
+		"rounding": $THEME_RADIUS_MENU,
+		"client_side_decorations": { "border_width": $THEME_BORDER_WIDTH }
+	},
+EOF
+}
+
 render_i3status() {
   cat <<EOF
 separator_fg = "$THEME_FG"

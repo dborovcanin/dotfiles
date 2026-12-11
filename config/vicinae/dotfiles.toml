@@ -1,0 +1,61 @@
+# The vicinae theme. Everything between the markers is written by
+# scripts/theme.sh from the theme in themes/; scripts/install.sh copies this
+# file into ~/.local/share/vicinae/themes, where vicinae finds it by its name.
+
+# theme:begin vicinae
+[meta]
+version = 1
+name = "Dotfiles"
+description = "The dotfiles theme, written by scripts/theme.sh"
+variant = "dark"
+
+[colors.core]
+background = "#2e3440"
+foreground = "#eceff4"
+secondary_background = "#3b4252"
+border = "#434c5e"
+accent = "#8fbcbb"
+accent_foreground = "#2e3440"
+
+[colors.main_window]
+border = "#88c0d0"
+
+[colors.accents]
+blue = "#81a1c1"
+green = "#a3be8c"
+magenta = "#b48ead"
+orange = "#d08770"
+purple = "#b48ead"
+red = "#bf616a"
+yellow = "#ebcb8b"
+cyan = "#88c0d0"
+
+[colors.text]
+muted = "#7b88a1"
+placeholder = "#7b88a1"
+danger = "#bf616a"
+success = "#a3be8c"
+selection = { background = "#8fbcbb", foreground = "#2e3440" }
+
+[colors.input]
+border = "#434c5e"
+border_focus = "#8fbcbb"
+border_error = "#bf616a"
+
+[colors.list.item.selection]
+background = "#8fbcbb"
+foreground = "#2e3440"
+secondary_background = "#434c5e"
+secondary_foreground = "#2e3440"
+
+[colors.list.item.hover]
+background = "#3b4252"
+
+[colors.grid.item]
+background = "#3b4252"
+selection = { outline = "#8fbcbb" }
+
+[colors.loading]
+bar = "#8fbcbb"
+spinner = "#eceff4"
+# theme:end

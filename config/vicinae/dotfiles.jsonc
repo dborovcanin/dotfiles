@@ -1,0 +1,91 @@
+// Vicinae settings kept in the repo. scripts/install.sh copies this to
+// ~/.config/vicinae/dotfiles.jsonc and makes settings.json import it.
+// settings.json itself is vicinae's: it rewrites it (dropping comments) when
+// something is changed in its settings window, so whatever is set there lands
+// in settings.json and wins over the values below. Move a setting worth
+// keeping from there into here.
+//
+// Every key: `vicinae config default`, or https://docs.vicinae.com/config
+{
+	"$schema": "https://vicinae.com/schemas/config.json",
+
+	// The look, written by scripts/theme.sh from themes/style.sh and the
+	// current theme. The colours are in dotfiles.toml beside this file.
+	// theme:begin vicinae-style
+	"font": { "normal": { "family": "JetBrainsMonoNL NF" } },
+	"theme": {
+		"light": { "name": "dotfiles", "icon_theme": "Papirus-Dark" },
+		"dark": { "name": "dotfiles", "icon_theme": "Papirus-Dark" }
+	},
+	"launcher_window": {
+		"opacity": 1.0,
+		"material": "none",
+		"rounding": 16,
+		"client_side_decorations": { "border_width": 4 }
+	},
+	// theme:end
+
+	"telemetry": {
+		"system_info": false
+	},
+
+	// Started by scripts/vicinae.sh, not from a bar.
+	"tray": {
+		"enabled": false
+	},
+
+	// The package manager does the updating.
+	"updates": {
+		"show_notice": false
+	},
+
+	// The input server reads the keyboard device to paste into other windows
+	// and expand snippets. Snippets are off, and without it paste falls back
+	// to copy.
+	"input_server": {
+		"enabled": false
+	},
+
+	// One list for apps, commands and files. Files arrive a moment after the
+	// rest and rank below them.
+	"search_files_in_root": true,
+
+	// Every open starts on a clean root search, and Escape closes the window
+	// instead of stepping back one view.
+	"pop_to_root_on_close": true,
+	"escape_key_behavior": "close_window",
+
+	// Nothing pinned above the suggestions: vicinae's default pins the
+	// clipboard history, which has its own key.
+	"favorites": [],
+
+	// Nothing offered when the query matches nothing: vicinae's default is the
+	// file search, and files are in the root search already.
+	"fallbacks": [],
+
+	"providers": {
+		// Out of the root search: the views scripts/vicinae.sh opens from a key.
+		// Root search ranks by use alone, so the commands those keys launch
+		// climbed above every app; a deeplink still opens them disabled.
+		"clipboard": {
+			"entrypoints": {
+				"history": { "enabled": false }
+			}
+		},
+		"files": {
+			"entrypoints": {
+				"search": { "enabled": false }
+			}
+		},
+
+		// Built-ins that are not used, kept out of the root search.
+		"ai-commands": { "enabled": false },
+		"developer": { "enabled": false },
+		"dictation": { "enabled": false },
+		"font": { "enabled": false },
+		"media": { "enabled": false },
+		"notes": { "enabled": false },
+		"raycast-compat": { "enabled": false },
+		"snippets": { "enabled": false }
+	}
+}
