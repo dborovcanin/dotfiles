@@ -80,11 +80,13 @@ bindsym $mod+Shift+q kill
 
 # start dmenu (a program launcher)
 # bindsym $mod+d exec $dotfiles/scripts/launcher.sh
-# vicinae, one key per view; pressing a view's key again closes it. Everything
-# (apps, commands, files) here, apps alone on shift; clipboard and files
-# further down.
-bindsym $mod+d exec $dotfiles/scripts/vicinae.sh
-bindsym $mod+Shift+d exec $dotfiles/scripts/vicinae.sh apps
+# rn (~/Projects/rn, `make install`), one key per view; pressing a view's key
+# again closes it. Root search (apps, files, calculations) here, apps alone on
+# shift; clipboard and files further down. vicinae's lines are kept, commented.
+# bindsym $mod+d exec $dotfiles/scripts/vicinae.sh
+# bindsym $mod+Shift+d exec $dotfiles/scripts/vicinae.sh apps
+bindsym $mod+d exec rn toggle
+bindsym $mod+Shift+d exec rn toggle apps
 
 # change focus
 bindsym $mod+j focus left
@@ -197,11 +199,13 @@ for_window [app_id="mpv" title="yt"] floating enable, resize set 720 368, move p
 
 # search
 # bindsym $mod+Shift+f exec footclient --app-id content-search sh -c "$dotfiles/scripts/content_search.sh"
+# rn has no text search yet; vicinae starts its server for this when needed.
 bindsym $mod+Shift+f exec $dotfiles/scripts/vicinae.sh text
 for_window [app_id="content-search"] floating enable, resize set 1500 950, move position center
 
 # bindsym $mod+Ctrl+f exec footclient --app-id file-search sh -c "$dotfiles/bin/search"
-bindsym $mod+Ctrl+f exec $dotfiles/scripts/vicinae.sh files
+# bindsym $mod+Ctrl+f exec $dotfiles/scripts/vicinae.sh files
+bindsym $mod+Ctrl+f exec rn toggle files
 for_window [app_id="file-search"] floating enable, resize set 1500 950, move position center
 
 # notes
@@ -310,9 +314,10 @@ exec kdeconnectd > /dev/null
 # Used by the clipboard manager
 # exec wl-paste --type text --watch cliphist -max-items 1000 store
 # exec wl-paste --type image --watch cliphist -max-items 1000 store
-# vicinae records the clipboard history itself; cliphist's was replayed into it.
+# rn-daemon records the clipboard history itself, while it runs (started below).
 # bindsym $mod+c exec $dotfiles/scripts/clipboard.sh
-bindsym $mod+c exec $dotfiles/scripts/vicinae.sh clipboard
+# bindsym $mod+c exec $dotfiles/scripts/vicinae.sh clipboard
+bindsym $mod+c exec rn toggle clipboard
 
 bindsym $mod+Shift+g mode "gaps_inner"
 mode "gaps_inner" {
@@ -360,7 +365,8 @@ exec xrdb -merge ~/.Xresources
 exec dunst -config $dotfiles/config/dunst/dunstrc > /dev/null # Start notification daemon
 exec $dotfiles/scripts/startup.sh > /dev/null # Startup programs
 exec foot --server
-exec $dotfiles/scripts/vicinae.sh server # Launcher server, so its keys open it at once
+# exec $dotfiles/scripts/vicinae.sh server # Launcher server, so its keys open it at once
+exec rn-daemon # Launcher and clipboard history, so its keys open it at once
 
 # Notification bindings
 bindsym $mod+Ctrl+space exec dunstctl close
