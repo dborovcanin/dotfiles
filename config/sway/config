@@ -215,6 +215,10 @@ for_window [app_id="slate-gui"] floating enable, sticky enable, resize set 1350 
 bindsym $mod+b exec footclient --app-id system-monitor btop
 for_window [app_id="system-monitor"] floating enable, resize set 1800 900, move position center
 
+# Claude and Codex plan usage
+bindsym $mod+Shift+a exec footclient --app-id ai-usage $dotfiles/scripts/ai_usage.sh
+for_window [app_id="ai-usage"] floating enable, resize set 1000 800, move position center
+
 # Resize window (you can also use the mouse)
 mode "resize" {
         # These bindings trigger as soon as you enter the resize mode
