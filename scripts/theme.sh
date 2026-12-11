@@ -685,7 +685,9 @@ EOF
 # of a rofi menu, and an icon set that matches the scheme. Both theme slots name
 # the dotfiles theme, because vicinae picks one by the desktop's colour scheme.
 # An opaque menu asks for no material: vicinae otherwise turns translucent
-# wherever the compositor can blur, fading the selected row with it.
+# wherever the compositor can blur, fading the selected row with it. The window
+# is a little larger than vicinae's 770x480, at the same aspect ratio: 960x600
+# on screen, once scripts/vicinae.sh has scaled everything up by 10%.
 render_vicinae_style() {
   local icons=Papirus-Dark material=none
   [[ $THEME_SCHEME == light ]] && icons=Papirus-Light
@@ -700,6 +702,7 @@ render_vicinae_style() {
 		"opacity": $THEME_ALPHA_MENU,
 		"material": "$material",
 		"rounding": $THEME_RADIUS_MENU,
+		"size": { "width": 873, "height": 545 },
 		"client_side_decorations": { "border_width": $THEME_BORDER_WIDTH }
 	},
 EOF

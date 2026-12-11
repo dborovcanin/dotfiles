@@ -21,6 +21,7 @@
 		"opacity": 1.0,
 		"material": "none",
 		"rounding": 16,
+		"size": { "width": 873, "height": 545 },
 		"client_side_decorations": { "border_width": 4 }
 	},
 	// theme:end

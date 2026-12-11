@@ -22,6 +22,12 @@ set -euo pipefail
 #     An exported QSG_RHI_BACKEND (opengl, vulkan) wins.
 #   - No node process for TypeScript (Raycast) extensions, about 65 MB; the
 #     built-in commands do not need it. VICINAE_EXTENSIONS=1 starts it.
+#
+# Everything is drawn 10% larger. vicinae sets its icons in pixels, so its font
+# size alone would leave them small; Qt's scale factor grows both. It grows the
+# window as well, which is why launcher_window.size in theme.sh is 10% under
+# the size it ends up on screen. An exported QT_SCALE_FACTOR wins.
+scale=1.1
 
 server_running() { vicinae ping >/dev/null 2>&1; }
 
@@ -32,7 +38,7 @@ start_server() {
         rhi=vulkan
     fi
 
-    env ${rhi:+QSG_RHI_BACKEND="$rhi"} \
+    env ${rhi:+QSG_RHI_BACKEND="$rhi"} QT_SCALE_FACTOR="${QT_SCALE_FACTOR:-$scale}" \
         setsid -f vicinae server "${flags[@]}" >/dev/null 2>&1
 
     # The first start loads the app list and the file index; a deeplink sent
