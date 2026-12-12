@@ -1,0 +1,18 @@
+#!/bin/sh
+# @title    Update currency rates
+# @subtitle Exchange rates for the calculator, from open.er-api.com
+# @icon     view-refresh
+# @every    6h
+# @keywords currency exchange
+#
+# Writes $XDG_CACHE_HOME/rn/rates, one "CODE<TAB>units per euro" a line,
+# which rn's calculator converts with: 100 usd in eur. The API updates once
+# a day; every 6 hours catches up soon after a fetch missed while offline.
+set -eu
+dir="${XDG_CACHE_HOME:-$HOME/.cache}/rn"
+mkdir -p "$dir"
+tmp="$dir/rates.$$"
+trap 'rm -f "$tmp"' EXIT
+curl -fsS --max-time 20 https://open.er-api.com/v6/latest/EUR |
+    jq -er 'select(.result == "success") | .rates | to_entries[] | "\(.key)\t\(.value)"' >"$tmp"
+mv "$tmp" "$dir/rates"

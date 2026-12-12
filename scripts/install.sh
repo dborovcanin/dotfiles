@@ -202,6 +202,7 @@ config/xdg-desktop-portal-wlr/config|$HOME/.config/xdg-desktop-portal-wlr/config
 config/systemd/user/trash-empty.service|$HOME/.config/systemd/user/trash-empty.service
 config/systemd/user/trash-empty.timer|$HOME/.config/systemd/user/trash-empty.timer
 config/rn/theme.toml|$HOME/.config/rn/theme.toml
+config/rn/scripts/rates|$HOME/.config/rn/scripts/rates
 config/vicinae/dotfiles.jsonc|$HOME/.config/vicinae/dotfiles.jsonc
 config/vicinae/dotfiles.toml|$HOME/.local/share/vicinae/themes/dotfiles.toml
 config/vicinae/vicinae.desktop|$HOME/.local/share/applications/vicinae.desktop
