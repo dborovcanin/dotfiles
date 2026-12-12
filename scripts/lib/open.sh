@@ -1,6 +1,7 @@
 # Opens a file at a line, in the first editor there is: codium, code, then
 # $EDITOR (vim and nvim in a foot window), then xdg-open without the line.
-# Used by scripts/content_search.sh and the text view of scripts/vicinae.sh.
+# Used by scripts/content_search.sh, the text view of scripts/vicinae.sh and
+# rn's text search script (config/rn/scripts/text).
 # Needs wm_exec from lib/wm.sh, sourced first.
 #
 # Usage: open_file <file> <line>
